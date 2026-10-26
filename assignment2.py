@@ -49,7 +49,7 @@ def naive_bayes_classifier(dataset_filepath, snake_measurements):
   class_probabilities = []
 
   for snake in params.keys():
-    P_snake = len(data[snake])/len(dataset)
+    P_snake = len(data[snake][0])/len(dataset)
     for i in range(len(params[snake])):
       mean = params[snake][i][0]
       std = params[snake][i][1]

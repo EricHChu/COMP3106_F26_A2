@@ -64,6 +64,13 @@ def naive_bayes_classifier(dataset_filepath, snake_measurements):
 
   most_likely_class = list(params.keys())[most_likely_class]
 
+  hardcoded_order = []
+
+  for x in ["anaconda", "cobra", "python"]:
+    probability_index = list(params.keys()).index(x)
+    hardcoded_order.append(class_probabilities[probability_index])
+
+  class_probabilities = hardcoded_order
 
   # most_likely_class is a string indicating the most likely class, either "anaconda", "cobra", or "python"
   # class_probabilities is a three element list indicating the probability of each class in the order [anaconda probability, cobra probability, python probability]

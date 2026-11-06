@@ -3,15 +3,18 @@ from pathlib import Path
 from assignment2 import naive_bayes_classifier
 
 
-# Use Example0 as the training dataset for all four snakes.
+# Use Example3 as the training dataset for all four snakes.
 project_folder = Path(__file__).resolve().parent
 
 dataset_path = (
     project_folder
     / "Examples"
-    / "Example0"
+    / "Example3"
     / "dataset.csv"
 )
+
+# The classifier returns probabilities in this order.
+class_order = ["anaconda", "cobra", "python"]
 
 cases = [
     ("a", [350, 40, 15], "Tie: anaconda and python"),
@@ -26,6 +29,10 @@ for case_label, measurements, fuzzy_result in cases:
         measurements
     )
 
+    # Find the probability corresponding to the predicted species.
+    predicted_index = class_order.index(predicted_class)
+    predicted_probability = probabilities[predicted_index]
+
     print("=" * 65)
     print(f"Q5 case ({case_label})")
     print("=" * 65)
@@ -39,5 +46,12 @@ for case_label, measurements, fuzzy_result in cases:
     print(f"  Anaconda: {probabilities[0]:.12g}")
     print(f"  Cobra:    {probabilities[1]:.12g}")
     print(f"  Python:   {probabilities[2]:.12g}")
+
+    print()
+    print(
+        f"Most likely species: {predicted_class} "
+        f"with probability {predicted_probability:.12g} "
+        f"({predicted_probability:.6%})."
+    )
 
     print()

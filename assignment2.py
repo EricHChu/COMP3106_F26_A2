@@ -17,7 +17,6 @@ def calcParams(data):
 def calc_P(x, mean, std):
   if std == 0:
     raise ValueError("Standard Deviation cannot be 0")
-    #or return int(x == mean)?
   
   exp = (x - mean)/std
   exp = (-1/2) * (exp ** 2)

@@ -1,6 +1,7 @@
 import csv
 import math
 
+#Calculates mean and std dev for each class and measurement
 def calcParams(data):
   params = {}
 
@@ -14,6 +15,7 @@ def calcParams(data):
 
   return params
 
+#Calculates probability with mean, std dev, and measurement
 def calc_P(x, mean, std):
   if std == 0:
     raise ValueError("Standard Deviation cannot be 0")
@@ -34,6 +36,7 @@ def naive_bayes_classifier(dataset_filepath, snake_measurements):
 
   data = {}
 
+  #Create Dictionary of Data
   for a in dataset:
     classification = a[0]
     if classification not in data:
@@ -41,12 +44,15 @@ def naive_bayes_classifier(dataset_filepath, snake_measurements):
     for b in range(len(a) - 1):
       data[classification][b].append(float(a[b + 1]))
 
+  #Calculate mean and std dev
   params = calcParams(data)
 
   class_probabilities = []
 
+  #Harcoded order to return probabilties
   hardcoded_order = ["anaconda", "cobra", "python"]
 
+  #Calculate probability for each class
   for snake in hardcoded_order:
     P_snake = len(data[snake][0])/len(dataset)
     for i in range(len(params[snake])):
@@ -55,6 +61,7 @@ def naive_bayes_classifier(dataset_filepath, snake_measurements):
       P_snake *= calc_P(snake_measurements[i], mean, std)
     class_probabilities.append(P_snake)
 
+  #Each class has the same denom
   norm = sum(class_probabilities)
 
   class_probabilities = [(prob/norm) for prob in class_probabilities]

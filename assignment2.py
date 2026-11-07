@@ -28,11 +28,11 @@ def calc_P(x, mean, std):
   return math.exp(exp)/denom
 
 def naive_bayes_classifier(dataset_filepath, snake_measurements):
-    # dataset_filepath is the full file path to a CSV file containing the dataset
-    # snake_measurements is a list of [length, weight, speed] measurements for a snake
+  # dataset_filepath is the full file path to a CSV file containing the dataset
+  # snake_measurements is a list of [length, weight, speed] measurements for a snake
 
   with open(dataset_filepath, 'r') as datasetFile:
-  dataset = [row for row in csv.reader(datasetFile) if row]
+    dataset = [row for row in csv.reader(datasetFile) if row]
 
   data = {}
 
